@@ -114,19 +114,46 @@
         let saludar = () => {return "¡Hola a todos!";}
         console.log(saludar())
 
-
 //6. Scope y Contextos
     //Ejercicio 6.1: Declara una variable global en el ámbito global. Luego, dentro de una función, declara una variable local. Intenta acceder a ambas variables dentro y fuera de la función, y explica qué funciona y qué no.
+    let soyGlobal = "Soy global";
+    function prueba() {
+    let soyLocal = "local";
+    console.log(soyGlobal);
+    console.log(soyLocal);
+    }
+    prueba();
+    console.log(soyGlobal);
+
     //Ejercicio 6.2: Crea un objeto coche con una propiedad marca y un método mostrarMarca que use this. Llama al método y explica qué representa this.
+    let coche = {
+    marca: "Sharpie",
+    mostrarMarca: function() {   // <- los paréntesis son obligatorios
+        console.log(this.marca); // 'this' = objeto coche
+    }
+    };
+
+    coche.mostrarMarca(); // imprime "Sharpie"
 
 //7. Arrays
     //Ejercicio 7.1 (Mutables):
     //Crea un array frutas = ["Manzana", "Banana"].
+    let frutas = ["Manzana", "Banana"]
+
     //Usa push() para agregar "Naranja" y pop() para eliminar el último elemento. Muestra el array en cada paso.
+    frutas.push("Naranja")
+    console.log(frutas)
+    frutas.pop()
+    console.log(frutas)
 
     //Ejercicio 7.2 (Inmutables):
     //Crea un array numeros = [1, 2, 3].
+    arrayNumi = [1,2,3]
+
     //Usa map() para crear un nuevo array con cada número multiplicado por 2.
+    let arrayMult = arrayNum.map(n => n * 2);
+    console.log(arrayMult);
+    
     //Usa filter() para crear un nuevo array con solo los números mayores a 1.
 
     //Ejercicio 7.3 (Iteración):
