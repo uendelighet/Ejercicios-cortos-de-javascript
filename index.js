@@ -1,38 +1,75 @@
 //1. Tipos de Variables (var, let, const)
-//Ejercicio 1.1: Declara una variable nombre con var, asígnale tu nombre y luego reasigna un nuevo nombre. Muestra ambos en consola.
-var nombre 
-    nombre = "Coral"; 
+    //Ejercicio 1.1: Declara una variable nombre con var, asígnale tu nombre y luego reasigna un nuevo nombre. Muestra ambos en consola.
+    var nombre 
+        nombre = "Coral"; 
+        console.log(nombre)
+    nombre = "Laura";
     console.log(nombre)
-nombre = "Laura";
-console.log(nombre)
 
-//Ejercicio 1.2: Intenta hacer lo mismo pero con const y explica por qué falló.
-const nombre = "coral"; 
-console.log(nombre);
-nombre = "Laura";
-console.log(nombre);
-//Explicacion: No se puede con const porque no se pueden redeclarar.
+    //Ejercicio 1.2: Intenta hacer lo mismo pero con const y explica por qué falló.
+    const nombrin = "coralin"; 
+    console.log(nombrin);
+    nombre = "Laurin";
+    console.log(nombrin);
+    //Explicacion: No se puede con const porque no se pueden redeclarar.
 
-//Ejercicio 1.3: Declara una variable edad con let dentro de un bloque if (sin que se cumpla la condición) y luego intenta acceder a ella fuera del bloque. Explica el resultado.
-let edad
-if(edad =false){
+    //Ejercicio 1.3: Declara una variable edad con let dentro de un bloque if (sin que se cumpla la condición) y luego intenta acceder a ella fuera del bloque. Explica el resultado.
+    if(false){
+        let edad
+    }
     console.log(edad)
-}
+    //no funciona porque se llama la edad afuera del bloque del if
 
 //2. Tipos de Datos (Primitivos y Complejos)
-//Ejercicio 2.1: Declara una variable para cada uno de los siguientes tipos de datos primitivos: string, number, boolean, null y undefined. Usa typeof para verificar el tipo de cada una.
-//Ejercicio 2.2: Declara un objeto persona con propiedades nombre y edad, y un array hobbies con tres elementos. ¿Qué tipo de dato son el objeto y el array?
+    //Ejercicio 2.1: Declara una variable para cada uno de los siguientes tipos de datos primitivos: 
+    //string, number, boolean, null y undefined. Usa typeof para verificar el tipo de cada una.
+    let textin = "holi";
+    let numerin = 7;
+    let booleanin = true;
+    let nullin = null;
+    let undefinedin;{
+    console.log(typeof(textin))
+    console.log(typeof(numerin))
+    console.log(typeof(undefinedin))
+    console.log(typeof(booleanin))
+    console.log(typeof(nullin))}
+
+    //Ejercicio 2.2: Declara un objeto persona con propiedades nombre y edad, y un array hobbies con tres elementos. ¿Qué tipo de dato son el objeto y el array?
+    let persona = {
+        name: "Coralin",
+        age: 23,
+    }
+
+    let hobbiesCoralines = ["tocar bateria", "te chai", "FOTOS"];
+
+    console.log(typeof hobbiesCoralines)
+    console.log(typeof persona)
 
 //3. Conversión de Tipos (Implícita y Explícita)
-//Ejercicio 3.1 (Implícita):
-//Crea una variable numero1 = 10 (number) y numero2 = "5" (string).
-//Muestra el resultado de numero1 + numero2. ¿Qué sucedió?
-//Muestra el resultado de numero1 * numero2. ¿Qué sucedió ahora?
+    //Ejercicio 3.1 (Implícita):
+    //Crea una variable numero1 = 10 (number) y numero2 = "5" (string).
+    let numero1 = 10;
+    let numero2 = "5";
 
-//Ejercicio 3.2 (Explícita):
-//Usa String() para convertir el número 25 a un string.
-//Usa Number() para convertir el string "100" a un número.
-//Usa Boolean() para convertir el string vacío "" y el string "hola" a booleanos.
+    //Muestra el resultado de numero1 + numero2. ¿Qué sucedió?
+    console.log(numero1+numero2) //el valor de numero2 se añadio como string, y la concatenacion se convirtio en string al ser suma, dio "105"
+
+    //Muestra el resultado de numero1 * numero2. ¿Qué sucedió ahora?
+    console.log(numero1*numero2)//el valor de numero 2 que es string se conviertio en numero al ser multiplicacion, dio 50(number)
+
+    //Ejercicio 3.2 (Explícita):
+    //Usa String() para convertir el número 25 a un string.
+    let num = 25
+    let numString = num.toString ()
+        console.log(numString);
+
+    //Usa Number() para convertir el string "100" a un número.
+    let numm = Number("100")
+    console.log(numm)
+
+    //Usa Boolean() para convertir el string vacío "" y el string "hola" a booleanos.
+    let vacio = Boolean("");
+    let holi = Boolean("hola")
 
 //4. Operadores, Condicionales, Ciclos y Excepciones
 //Ejercicio 4.1: Usa operadores de comparación para verificar si 10 === "10" y 10 == "10". Explica la diferencia.
