@@ -9,9 +9,10 @@
     //Ejercicio 1.2: Intenta hacer lo mismo pero con const y explica por qué falló.
     const nombrin = "coralin"; 
     console.log(nombrin);
-    nombre = "Laurin";
+    nombrin = "Laurin"; 
     console.log(nombrin);
-    //Explicacion: No se puede con const porque no se pueden redeclarar.
+
+    //Explicacion: No se puede con const porque no se pueden reasignar ni redeclarar valores
 
     //Ejercicio 1.3: Declara una variable edad con let dentro de un bloque if (sin que se cumpla la condición) y luego intenta acceder a ella fuera del bloque. Explica el resultado.
     if(false){
@@ -148,30 +149,74 @@
 
     //Ejercicio 7.2 (Inmutables):
     //Crea un array numeros = [1, 2, 3].
-    arrayNumi = [1,2,3]
+    let arrayNum = [1,2,3];
 
     //Usa map() para crear un nuevo array con cada número multiplicado por 2.
     let arrayMult = arrayNum.map(n => n * 2);
-    console.log(arrayMult);
+    console.log(arrayMult)
     
     //Usa filter() para crear un nuevo array con solo los números mayores a 1.
+    let arrayFilt = arrayNum.filter(n => n>1)
+    console.log(arrayFilt)
 
     //Ejercicio 7.3 (Iteración):
     //Usa forEach() para iterar sobre el array frutas y mostrar cada fruta en la consola.
+    frutas.forEach(fruta => {
+        console.log(fruta)
+    });
+    
     //Usa find() para encontrar la fruta que sea "Banana".
+    console.log(frutas.find(fruta => fruta === "Banana"));
+
     //Usa findIndex() para encontrar el índice de la fruta "Manzana".
+    console.log(frutas.findIndex(fruta => fruta === "Manzana"))
 
 //8. Objetos y Clases
     //Ejercicio 8.1 (Métodos en Objetos):
     //Crea un objeto libro con propiedades titulo y autor.
     //Añade un método mostrarInfo que use this para imprimir la información del libro.
+    let libro = {
+    titulo: "Liz Care Lombriz",
+    autor: "Florella",    
+    mostrarInfo: function() {
+        console.log("Título: " + this.titulo + ", Autor: " + this.autor);
+    }
+    };
+    libro.mostrarInfo()    
 
     //Ejercicio 8.2 (Clases):
     //Crea una clase llamada Animal con un constructor que reciba un nombre.
+    class Animal { //clase es para crear una plantillaaa
+    constructor(nombre) {
+        this.nombre = nombre; // asigna el nombre al objeto creado
+    }
+
     //Agrega un método saludar que retorne un saludo usando el nombre.
-    //Crea una instancia de la clase y llama al método saludar.
+    saludar() {
+        return "Holi, tú eres " + this.nombre;
+    }
+    }
+
+    // Crear una instancia de la clase y llamar al método saludar
+    let gatoNaranja = new Animal("Gato");
+    console.log(gatoNaranja.saludar()); // Holi, tú eres Gato
 
     //Ejercicio 8.3 (Herencia de Clases):
     //Crea una clase Perro que herede de Animal.
     //Añade una propiedad raza al constructor de Perro y usa super() para llamar al constructor de la clase padre.
-    //Crea una instancia de Perro y muestra su saludo.
+    class Perro extends Animal {
+        constructor(nombre, raza) {
+            super(nombre);       // llama a Animal
+            this.raza = raza;    // propiedad específica de Perro
+        }
+
+        mostrarRaza() {
+            return "Mi raza es " + this.raza;
+        }
+    }
+
+    //Crea una instancia de Perro y muestra su saludo
+    let miPerro = new Perro("Firulais", "Labrador");
+    console.log(miPerro.saludar());     
+    console.log(miPerro.mostrarRaza()); 
+
